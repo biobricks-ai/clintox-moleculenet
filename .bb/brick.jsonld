@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "schema": "https://schema.org/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "schema:Dataset",
+  "schema:name": "clintox-moleculenet",
+  "schema:description": "The ClinTox dataset, part of MoleculeNet, compares drugs approved by the FDA and drugs that have failed clinical trials for toxicity reasons. It contains qualitative data for 1491 drug compounds with known chemical structures (SMILES). The dataset is designed for binary classification tasks: (1) FDA_APPROVED: determining if a drug was approved by the FDA, and (2) CT_TOX_FREE: determining if a drug was free from toxicity during clinical trials. This dataset is useful for predictive toxicology and understanding the chemical properties associated with clinical trial success and failure due to toxicity. The data is curated from FDA lists and clinical trial records.",
+  "schema:keywords": ["toxicology", "chemistry", "drug-discovery", "clinical-trials", "FDA", "safety"],
+  "dcterms:license": "MIT",
+  "schema:dateCreated": "2026-01-29",
+  "schema:version": "1.0.0",
+  "schema:creator": {"@type": "schema:Organization", "schema:name": "BioBricks.ai"},
+  "dcat:distribution": [{
+    "@type": "dcat:Distribution",
+    "dcat:downloadURL": "brick/clintox.parquet",
+    "dcat:mediaType": "application/x-parquet"
+  }]
+}

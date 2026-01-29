@@ -1,0 +1,34 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/clintox.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "SMILES",
+          "titles": "SMILES",
+          "dc:description": "Simplified Molecular Input Line Entry System (SMILES) string representation of the chemical structure.",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000018",
+          "required": true
+        },
+        {
+          "name": "FDA_APPROVED",
+          "titles": "FDA Approved",
+          "dc:description": "Binary label indicating if the drug was approved by the FDA (1) or not (0).",
+          "datatype": "integer",
+          "propertyUrl": "http://purl.obolibrary.org/obo/OBI_0001927"
+        },
+        {
+          "name": "CT_TOX",
+          "titles": "Clinical Trial Toxicity",
+          "dc:description": "Binary label indicating if the drug failed in clinical trials due to toxicity (1) or not (0).",
+          "datatype": "integer",
+          "propertyUrl": "http://purl.obolibrary.org/obo/OBI_0001927"
+        }
+      ],
+      "aboutUrl": "http://biobricks.ai/clintox-moleculenet/{SMILES}"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}

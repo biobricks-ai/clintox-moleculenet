@@ -1,0 +1,30 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python stages/01_download.py
+    deps:
+    - path: stages/01_download.py
+      hash: md5
+      md5: 4042d002d75a8ed5bbafaaf6de3c4996
+      size: 451
+    outs:
+    - path: download/clintox.csv.gz
+      hash: md5
+      md5: db4f2df08be8ae92814e9d6a2d015284
+      size: 19870
+  build:
+    cmd: python stages/02_build.py
+    deps:
+    - path: download/clintox.csv.gz
+      hash: md5
+      md5: db4f2df08be8ae92814e9d6a2d015284
+      size: 19870
+    - path: stages/02_build.py
+      hash: md5
+      md5: 6aa8ce5d82bcf931cfb8c27ce39e67a6
+      size: 994
+    outs:
+    - path: brick/clintox.parquet
+      hash: md5
+      md5: f9117b4a380b81ea76ba1fca95958182
+      size: 43217
