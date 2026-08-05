@@ -1,0 +1,51 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/clintox-moleculenet",
+  "dcterms:title": "ClinTox dataset (MoleculeNet / DeepChem)",
+  "dcterms:description": "The ClinTox dataset, part of the MoleculeNet benchmark, compares FDA-approved drugs against drugs that failed clinical trials for toxicity reasons. It contains ~1491 compounds with SMILES structures and two binary classification tasks (FDA approval and clinical trial toxicity). This brick downloads clintox.csv.gz from the DeepChem public S3 bucket and converts it to parquet.",
+  "dcterms:license": "https://opensource.org/licenses/MIT",
+  "dcterms:creator": "Gayvert, Madhukar & Elemento (original ClinTox); DeepChem / MoleculeNet (packaging)",
+  "dcterms:publisher": "MoleculeNet / DeepChem",
+  "dcterms:bibliographicCitation": "Wu Z, Ramsundar B, Feinberg EN et al. MoleculeNet: a benchmark for molecular machine learning. Chem Sci. 2018;9:513-530.",
+  "biobricks:licenseName": "MIT License",
+  "biobricks:licenseClass": "open",
+  "biobricks:merckCommercialUse": "permitted",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "stages/01_download.py",
+      "quote": "url = \"https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/clintox.csv.gz\"",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/provenance.jsonld and .bb/brick.jsonld",
+      "quote": "\"schema:name\": \"ClinTox Dataset (MoleculeNet)\", \"dcterms:publisher\": \"MoleculeNet / DeepChem\", \"dcterms:license\": \"MIT\"",
+      "confidence": "medium"
+    },
+    {
+      "source": "https://github.com/deepchem/deepchem/blob/master/LICENSE",
+      "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software",
+      "confidence": "medium"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by the BioBricks licensing-provenance annotation agent (Claude, slice items[294:300]). Same upstream as clintox-clinical-toxicity: the download stage pulls clintox.csv.gz from the DeepChem public S3 bucket (canonical MoleculeNet distribution). DeepChem is MIT-licensed and its bundled datasets are conventionally treated as MIT; the brick metadata also declares MIT. MIT is permissive open (Lo); commercial use and redistribution permitted with notice preserved. HUMAN REVIEW: MIT is DeepChem's repo license, not always attached per-dataset; the original ClinTox derives from public FDA/clinical-trial records. Confidence medium on the exact IRI.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/clintox.csv.gz",
+      "dcterms:title": "ClinTox (DeepChem / MoleculeNet) clintox.csv.gz",
+      "dcterms:license": "https://opensource.org/licenses/MIT",
+      "dcat:downloadURL": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/clintox.csv.gz",
+      "dcterms:publisher": "MoleculeNet / DeepChem"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "prov:wasAssociatedWith": "BioBricks licensing-provenance annotation agent (Claude, slice items[294:300])",
+    "prov:endedAtTime": {
+      "@type": "xsd:dateTime",
+      "@value": "2026-08-05T00:00:00Z"
+    }
+  }
+}
